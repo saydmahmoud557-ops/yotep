@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="ar">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>جارٍ الفحص...</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+
+    body {
+
+      margin: 0;
+
+      height: 100vh;
+
+      background: radial-gradient(circle, #000000, #1a1a1a);
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      font-family: Arial, sans-serif;
+
+      color: #00ff00;
+
+      text-align: center;
+
+    }
+
+    .box {
+
+      background: rgba(0,0,0,0.8);
+
+      border: 2px solid #00ff00;
+
+      padding: 25px;
+
+      border-radius: 12px;
+
+      width: 90%;
+
+      max-width: 350px;
+
+      box-shadow: 0 0 20px #00ff00;
+
+    }
+
+    .count {
+
+      font-size: 48px;
+
+      margin: 15px 0;
+
+      color: #ff0000;
+
+    }
+
+    button {
+
+      margin-top: 15px;
+
+      padding: 12px 20px;
+
+      font-size: 18px;
+
+      border: none;
+
+      border-radius: 8px;
+
+      background: #00ff00;
+
+      color: #000;
+
+      cursor: pointer;
+
+    }
+
+    .hidden {
+
+      display: none;
+
+    }
+
+    .danger {
+
+      color: red;
+
+      font-size: 18px;
+
+      margin-top: 15px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="box">
+
+    <h3>🔍 جارٍ فحص الجهاز</h3>
+
+    <p>اضغط للبدء</p>
+
+    <button onclick="startPrank()">بدء الفحص</button>
+
+    <div id="countdown" class="count hidden">5</div>
+
+    <div id="message" class="danger hidden">
+
+      ⚠️ تم أخذ جميع الصور التي لديك على الجهاز
+
+    </div>
+
+  </div>
+
+  <script>
+
+    let count = 5;
+
+    let countdownEl = document.getElementById("countdown");
+
+    let messageEl = document.getElementById("message");
+
+    function startPrank() {
+
+      countdownEl.classList.remove("hidden");
+
+      messageEl.classList.add("hidden");
+
+      let interval = setInterval(() => {
+
+        countdownEl.textContent = count;
+
+        count--;
+
+        if (count < 0) {
+
+          clearInterval(interval);
+
+          countdownEl.classList.add("hidden");
+
+          triggerVibration();
+
+          messageEl.classList.remove("hidden");
+
+        }
+
+      }, 1000);
+
+    }
+
+    function triggerVibration() {
+
+      if (navigator.vibrate) {
+
+        // اهتزاز قوي ومتكرر
+
+        navigator.vibrate([
+
+          400, 200, 400, 200,
+
+          600, 300,
+
+          800, 200,
+
+          1000
+
+        ]);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
